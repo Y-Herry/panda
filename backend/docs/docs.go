@@ -372,7 +372,6 @@ const docTemplate = `{
                             1
                         ],
                         "type": "integer",
-                        "format": "int32",
                         "x-enum-varnames": [
                             "CommentStatusReject",
                             "CommentStatusPending",
@@ -4639,11 +4638,6 @@ const docTemplate = `{
                 "AuthTypeNull": "无认证",
                 "AuthTypeSimple": "简单口令"
             },
-            "x-enum-descriptions": [
-                "无认证",
-                "简单口令",
-                "企业认证"
-            ],
             "x-enum-varnames": [
                 "AuthTypeNull",
                 "AuthTypeSimple",
@@ -4662,11 +4656,6 @@ const docTemplate = `{
                 "CopySettingDisabled": "禁止复制内容",
                 "CopySettingNone": "无限制"
             },
-            "x-enum-descriptions": [
-                "无限制",
-                "增加内容尾巴",
-                "禁止复制内容"
-            ],
             "x-enum-varnames": [
                 "CopySettingNone",
                 "CopySettingAppend",
@@ -4731,10 +4720,6 @@ const docTemplate = `{
                 "HomePageSettingCustom": "自定义首页",
                 "HomePageSettingDoc": "文档页面"
             },
-            "x-enum-descriptions": [
-                "文档页面",
-                "自定义首页"
-            ],
             "x-enum-varnames": [
                 "HomePageSettingDoc",
                 "HomePageSettingCustom"
@@ -4742,7 +4727,6 @@ const docTemplate = `{
         },
         "consts.LicenseEdition": {
             "type": "integer",
-            "format": "int32",
             "enum": [
                 0,
                 1,
@@ -4755,12 +4739,6 @@ const docTemplate = `{
                 "LicenseEditionFree": "开源版",
                 "LicenseEditionProfession": "专业版"
             },
-            "x-enum-descriptions": [
-                "开源版",
-                "专业版",
-                "企业版",
-                "商业版"
-            ],
             "x-enum-varnames": [
                 "LicenseEditionFree",
                 "LicenseEditionProfession",
@@ -4791,11 +4769,6 @@ const docTemplate = `{
                 "NodeAccessPermOpen": "完全开放",
                 "NodeAccessPermPartial": "部分开放"
             },
-            "x-enum-descriptions": [
-                "完全开放",
-                "部分开放",
-                "完全禁止"
-            ],
             "x-enum-varnames": [
                 "NodeAccessPermOpen",
                 "NodeAccessPermPartial",
@@ -4814,11 +4787,6 @@ const docTemplate = `{
                 "NodePermNameVisible": "导航内可见",
                 "NodePermNameVisitable": "可被访问"
             },
-            "x-enum-descriptions": [
-                "导航内可见",
-                "可被访问",
-                "可被问答"
-            ],
             "x-enum-varnames": [
                 "NodePermNameVisible",
                 "NodePermNameVisitable",
@@ -4841,13 +4809,6 @@ const docTemplate = `{
                 "NodeRagStatusRunning": "正在进行处理（文本分割、向量化等）",
                 "NodeRagStatusSucceeded": "处理成功"
             },
-            "x-enum-descriptions": [
-                "等待处理",
-                "正在进行处理（文本分割、向量化等）",
-                "处理失败",
-                "处理成功",
-                "重新索引中"
-            ],
             "x-enum-varnames": [
                 "NodeRagStatusPending",
                 "NodeRagStatusRunning",
@@ -4944,13 +4905,6 @@ const docTemplate = `{
                 "UserKBPermissionNotNull": "有权限",
                 "UserKBPermissionNull": "无权限"
             },
-            "x-enum-descriptions": [
-                "无权限",
-                "有权限",
-                "完全控制",
-                "文档管理",
-                "数据运营"
-            ],
             "x-enum-varnames": [
                 "UserKBPermissionNull",
                 "UserKBPermissionNotNull",
@@ -4969,10 +4923,6 @@ const docTemplate = `{
                 "UserRoleAdmin": "管理员",
                 "UserRoleUser": "普通用户"
             },
-            "x-enum-descriptions": [
-                "管理员",
-                "普通用户"
-            ],
             "x-enum-varnames": [
                 "UserRoleAdmin",
                 "UserRoleUser"
@@ -4990,11 +4940,6 @@ const docTemplate = `{
                 "WatermarkHidden": "隐形水印",
                 "WatermarkVisible": "显性水印"
             },
-            "x-enum-descriptions": [
-                "未开启水印",
-                "隐形水印",
-                "显性水印"
-            ],
             "x-enum-varnames": [
                 "WatermarkDisabled",
                 "WatermarkHidden",
@@ -5702,7 +5647,6 @@ const docTemplate = `{
         },
         "domain.AppType": {
             "type": "integer",
-            "format": "int32",
             "enum": [
                 1,
                 2,
@@ -6165,7 +6109,6 @@ const docTemplate = `{
         },
         "domain.CommentStatus": {
             "type": "integer",
-            "format": "int32",
             "enum": [
                 -1,
                 0,
@@ -7379,7 +7322,6 @@ const docTemplate = `{
         },
         "domain.NodeStatus": {
             "type": "integer",
-            "format": "int32",
             "enum": [
                 0,
                 1,
@@ -7390,11 +7332,6 @@ const docTemplate = `{
                 "NodeStatusPublished": "已发布",
                 "NodeStatusUnreleased": "草稿"
             },
-            "x-enum-descriptions": [
-                "草稿",
-                "更新未发布",
-                "已发布"
-            ],
             "x-enum-varnames": [
                 "NodeStatusUnreleased",
                 "NodeStatusDraft",
@@ -7421,7 +7358,6 @@ const docTemplate = `{
         },
         "domain.NodeType": {
             "type": "integer",
-            "format": "int32",
             "enum": [
                 1,
                 2

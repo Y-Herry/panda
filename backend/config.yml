@@ -1,0 +1,68 @@
+# PandaWiki 配置文件
+# 此文件挂载到 api 和 consumer 容器中
+# 环境变量会覆盖此文件中的敏感字段（见 docker-compose.yml 中的 environment）
+
+# 日志级别：-4=debug, 0=info, 4=warn, 8=error
+log:
+  level: -4
+
+# HTTP 服务端口
+http:
+  port: 8000
+
+# 管理员密码（会被 ADMIN_PASSWORD 环境变量覆盖）
+admin_password: "admin123456"
+
+# PostgreSQL 数据库
+pg:
+  dsn: "host=postgres user=panda-wiki password=panda-wiki-secret dbname=panda-wiki port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+
+# 消息队列（仅支持 nats）
+mq:
+  type: nats
+  nats:
+    server: "nats://nats:4222"
+    user: "panda-wiki"
+    password: "panda-wiki-secret"
+
+# RAG 向量检索服务（仅支持 ct 即 raglite）
+rag:
+  provider: ct
+  ct_rag:
+    base_url: "http://raglite:8080"
+    api_key: "sk-1234567890"
+
+# Redis 缓存
+redis:
+  addr: "redis:6379"
+  password: ""
+
+# 认证方式（仅支持 jwt）
+auth:
+  type: jwt
+  jwt:
+    secret: "panda-wiki-jwt-secret"
+
+# S3 对象存储（MinIO）
+s3:
+  endpoint: "minio:9000"
+  access_key: "s3panda-wiki"
+  secret_key: "panda-wiki-secret"
+
+# Sentry 错误追踪
+sentry:
+  enabled: true
+  dsn: "https://2a4cff1ae04b624ffc72663f523024ff@sentry.baizhi.cloud/4"
+
+# Caddy 管理 API socket 路径
+caddy_api: "/app/run/caddy-admin.sock"
+
+# 内部服务子网前缀（用于组成内部服务地址）
+subnet_prefix: "169.254.15"
+
+# APM 链路追踪（OpenTelemetry）
+apm:
+  enabled: false
+  service_name: "panda-wiki"
+  otel_exporter_otlp_endpoint: ""
+  insecure: "true"
