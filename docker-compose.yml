@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     container_name: panda-wiki-postgres
     environment:
       POSTGRES_USER: panda-wiki
@@ -45,15 +45,32 @@ services:
       - minio_data:/data
     command: server /data --console-address ":9001"
 
-  raglite:
-    image: zhuguangjie/panda-wiki-raglite:latest
-    container_name: panda-wiki-raglite
+  rag-service:
+    build:
+      context: ./rag-service
+      dockerfile: Dockerfile
+    container_name: panda-wiki-rag-service
     ports:
       - "5050:8080"
     environment:
-      RAGLITE_ADMIN_TOKEN: "sk-1234567890"
+      PORT: "8080"
+      ADMIN_TOKEN: "sk-1234567890"
+      PG_HOST: "postgres"
+      PG_PORT: "5432"
+      PG_USER: "panda-wiki"
+      PG_PASSWORD: "panda-wiki-secret"
+      PG_DATABASE: "panda-wiki"
+      EMBEDDING_PROVIDER: "openai"
+      EMBEDDING_API_BASE: "https://open.bigmodel.cn/api/paas/v4"
+      EMBEDDING_API_KEY: "${EMBEDDING_API_KEY:-4d4de08ae22a41cdadb9d0f554000766.33sKKiaICABBURFa}"
+      EMBEDDING_MODEL: "embedding-3"
+      EMBEDDING_DIMENSION: "2048"
+      CHUNK_SIZE: "512"
+      CHUNK_OVERLAP: "50"
     volumes:
-      - raglite_data:/data
+      - rag_uploads:/tmp/rag-uploads
+    depends_on:
+      - postgres
 
   api:
     build:
@@ -75,11 +92,13 @@ services:
       JWT_SECRET: "panda-wiki-jwt-secret"
       ADMIN_PASSWORD: "admin123456"
       LOG_LEVEL: "-4"
+      RAG_CT_RAG_BASE_URL: "http://rag-service:8080"
     depends_on:
       - postgres
       - redis
       - nats
       - minio
+      - rag-service
 
   consumer:
     build:
@@ -98,11 +117,13 @@ services:
       S3_SECRET_KEY: "panda-wiki-secret"
       JWT_SECRET: "panda-wiki-jwt-secret"
       LOG_LEVEL: "-4"
+      RAG_CT_RAG_BASE_URL: "http://rag-service:8080"
     depends_on:
       - api
+      - rag-service
 
 volumes:
   pg_data:
   redis_data:
   minio_data:
-  raglite_data:
+  rag_uploads:

@@ -29,7 +29,7 @@ mq:
 rag:
   provider: ct
   ct_rag:
-    base_url: "http://raglite:8080"
+    base_url: "http://rag-service:8080"
     api_key: "sk-1234567890"
 
 # Redis 缓存
