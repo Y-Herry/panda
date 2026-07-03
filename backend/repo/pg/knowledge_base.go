@@ -10,6 +10,7 @@ import (
 	"maps"
 	"net"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/google/go-cmp/cmp"
@@ -56,6 +57,10 @@ func NewKnowledgeBaseRepository(db *pg.DB, config *config.Config, logger *log.Lo
 
 func (r *KnowledgeBaseRepository) SyncKBAccessSettingsToCaddy(ctx context.Context, kbList []*domain.KnowledgeBaseListItem) error {
 	if len(kbList) == 0 {
+		return nil
+	}
+	// skip if caddy socket is not available
+	if _, err := os.Stat(r.config.CaddyAPI); os.IsNotExist(err) {
 		return nil
 	}
 	firstKB := kbList[0]

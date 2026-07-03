@@ -44,6 +44,11 @@ services:
     volumes:
       - minio_data:/data
     command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   rag-service:
     build:
@@ -64,13 +69,14 @@ services:
       EMBEDDING_API_BASE: "https://open.bigmodel.cn/api/paas/v4"
       EMBEDDING_API_KEY: "${EMBEDDING_API_KEY:-4d4de08ae22a41cdadb9d0f554000766.33sKKiaICABBURFa}"
       EMBEDDING_MODEL: "embedding-3"
-      EMBEDDING_DIMENSION: "2048"
+      EMBEDDING_DIMENSION: "2000"
       CHUNK_SIZE: "512"
       CHUNK_OVERLAP: "50"
     volumes:
       - rag_uploads:/tmp/rag-uploads
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
 
   api:
     build:
@@ -94,11 +100,16 @@ services:
       LOG_LEVEL: "-4"
       RAG_CT_RAG_BASE_URL: "http://rag-service:8080"
     depends_on:
-      - postgres
-      - redis
-      - nats
-      - minio
-      - rag-service
+      postgres:
+        condition: service_started
+      redis:
+        condition: service_started
+      nats:
+        condition: service_started
+      minio:
+        condition: service_healthy
+      rag-service:
+        condition: service_started
 
   consumer:
     build:

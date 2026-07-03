@@ -109,8 +109,7 @@ export async function initDatabase(): Promise<void> {
           )
         ) THEN
           CREATE INDEX idx_rag_chunks_embedding ON rag_chunks
-          USING ivfflat (embedding vector_cosine_ops)
-          WITH (lists = 10);
+          USING hnsw (embedding vector_cosine_ops);
         END IF;
       END $$;
     `);
