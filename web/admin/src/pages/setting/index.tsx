@@ -14,11 +14,11 @@ import CardFeedback from './component/CardFeedback';
 import CardKB from './component/CardKB';
 import CardRobot from './component/CardRobot';
 import CardSecurity from './component/CardSecurity';
-import CardWeb from './component/CardWeb';
+// import CardWeb from './component/CardWeb';
 import CardMCP from './component/CardMCP';
 
 const SettingTabs: { label: string; id: string }[] = [
-  { label: '门户网站', id: 'portal-website' },
+  // { label: '门户网站', id: 'portal-website' },
   { label: 'AI 机器人', id: 'robot' },
   { label: '问答设置', id: 'ai-setting' },
   { label: '反馈设置', id: 'feedback' },
@@ -30,7 +30,7 @@ const SettingTabs: { label: string; id: string }[] = [
 const Setting = () => {
   const { kb_id } = useAppSelector(state => state.config);
   const [searchParams, setSearchParams] = useURLSearchParams();
-  const activeTab = searchParams.get('tab') || 'portal-website';
+  const activeTab = searchParams.get('tab') || 'robot';
   const [kb, setKb] = useState<DomainKnowledgeBaseDetail | null>(null);
   const [url, setUrl] = useState<string>('');
   const [info, setInfo] = useState<DomainAppDetailResp>();
@@ -117,7 +117,7 @@ const Setting = () => {
         )}
         {activeTab === 'feedback' && <CardFeedback kb={kb} />}
         {activeTab === 'robot' && <CardRobot kb={kb} url={url} />}
-        {activeTab === 'portal-website' && <CardWeb kb={kb} refresh={getKb} />}
+        {/* {activeTab === 'portal-website' && <CardWeb kb={kb} refresh={getKb} />} */}
         {activeTab === 'mcp' && <CardMCP kb={kb} />}
       </Card>
     </Box>

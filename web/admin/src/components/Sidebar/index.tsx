@@ -1,16 +1,16 @@
 import Logo from '@/assets/images/logo.png';
-import Qrcode from '@/assets/images/qrcode.png';
+// import Qrcode from '@/assets/images/qrcode.png';
 
-import { Box, Button, Stack, Typography, useTheme } from '@mui/material';
+import { Box, Button, Stack, useTheme } from '@mui/material';
 import { ConstsUserKBPermission } from '@/request/types';
-import { Modal } from '@ctzhian/ui';
-import { useState, useMemo, useEffect } from 'react';
+// import { Modal } from '@ctzhian/ui';
+import { useMemo, useEffect } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Avatar from '../Avatar';
-import Version from './Version';
+// import Version from './Version';
 import { useAppSelector } from '@/store';
 import {
-  IconBangzhuwendang1,
+  // IconBangzhuwendang1,
   IconNeirongguanli,
   IconTongjifenxi1,
   IconJushou,
@@ -18,8 +18,8 @@ import {
   IconPaperFull,
   IconDuihualishi1,
   IconChilun,
-  IconGroup,
-  IconGithub,
+  // IconGroup,
+  // IconGithub,
 } from '@panda-wiki/icons';
 
 const MENUS = [
@@ -100,7 +100,7 @@ const Sidebar = () => {
   const { pathname } = useLocation();
   const { kbDetail } = useAppSelector(state => state.config);
   const theme = useTheme();
-  const [showQrcode, setShowQrcode] = useState(false);
+  // const [showQrcode, setShowQrcode] = useState(false);
   const navigate = useNavigate();
   const menus = useMemo(() => {
     return MENUS.filter(it => {
@@ -155,7 +155,7 @@ const Sidebar = () => {
           borderBottom: `1px solid ${theme.palette.divider}`,
         }}
       >
-        PandaWiki
+        CibWiki
       </Box>
       <Stack sx={{ py: 2, flexGrow: 1 }} gap={1}>
         {menus.map(it => {
@@ -209,7 +209,7 @@ const Sidebar = () => {
         })}
       </Stack>
       <Stack gap={1} sx={{ flexShrink: 0 }}>
-        <Button
+        {/* <Button
           variant='outlined'
           color='dark'
           sx={{
@@ -288,9 +288,9 @@ const Sidebar = () => {
         >
           在线支持
         </Button>
-        <Version />
+        <Version /> */}
       </Stack>
-      <Modal
+      {/* <Modal
         open={showQrcode}
         onCancel={() => setShowQrcode(false)}
         title='在线支持'
@@ -299,7 +299,6 @@ const Sidebar = () => {
       >
         <Box sx={{ p: 2 }}>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3}>
-            {/* Enterprise WeChat Group */}
             <Box sx={{ flex: 1, display: 'flex' }}>
               <Box
                 sx={{
@@ -344,7 +343,6 @@ const Sidebar = () => {
               </Box>
             </Box>
 
-            {/* Divider */}
             <Box
               sx={{
                 display: { xs: 'none', sm: 'flex' },
@@ -362,7 +360,6 @@ const Sidebar = () => {
               />
             </Box>
 
-            {/* Community Forum */}
             <Box sx={{ flex: 1, display: 'flex' }}>
               <Box
                 sx={{
@@ -424,7 +421,7 @@ const Sidebar = () => {
             </Box>
           </Stack>
         </Box>
-      </Modal>
+      </Modal> */}
     </Stack>
   );
 };
