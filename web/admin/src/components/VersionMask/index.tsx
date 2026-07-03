@@ -63,37 +63,11 @@ const VersionMask = ({
   wrapperSx?: SxProps;
   sx?: SxProps;
 }) => {
-  const versionInfo = useVersionInfo();
-  const hasPermission = permission.includes(versionInfo.permission);
-  if (hasPermission) return children;
-  const nextVersionInfo = VersionInfoMap[permission[0]];
-
-  return (
-    <StyledMaskWrapper sx={wrapperSx}>
-      {children}
-      <StyledMask sx={sx}>
-        <StyledMaskContent>
-          <StyledMaskVersion sx={{ backgroundColor: nextVersionInfo.bgColor }}>
-            <img
-              src={nextVersionInfo.image}
-              style={{ width: 12, objectFit: 'contain', marginTop: 1 }}
-              alt={nextVersionInfo.label}
-            />
-            {nextVersionInfo?.label}可用
-          </StyledMaskVersion>
-        </StyledMaskContent>
-      </StyledMask>
-    </StyledMaskWrapper>
-  );
+  return <>{children}</>;
 };
 
 export const VersionCanUse = ({
-  permission = [
-    ConstsLicenseEdition.LicenseEditionFree,
-    ConstsLicenseEdition.LicenseEditionProfession,
-    ConstsLicenseEdition.LicenseEditionBusiness,
-    ConstsLicenseEdition.LicenseEditionEnterprise,
-  ],
+  permission,
   sx,
   mode = 'text',
 }: {
@@ -101,44 +75,7 @@ export const VersionCanUse = ({
   sx?: SxProps;
   mode?: 'icon' | 'text';
 }) => {
-  const versionInfo = useVersionInfo();
-  const hasPermission = permission.includes(versionInfo.permission);
-  if (hasPermission) return null;
-  const nextVersionInfo = VersionInfoMap[permission[0]];
-  return (
-    <StyledMaskContent
-      sx={{
-        width: 'auto',
-        ml: mode === 'icon' ? 0.5 : 1,
-        // 允许 Tooltip 在 disabled 的父元素中正常工作
-        pointerEvents: 'auto',
-        ...sx,
-      }}
-      onClick={e => {
-        e.stopPropagation();
-        e.preventDefault();
-      }}
-    >
-      {mode === 'icon' ? (
-        <Tooltip title={nextVersionInfo.label + '可用'} placement='top' arrow>
-          <img
-            src={nextVersionInfo.image}
-            style={{ width: 14, objectFit: 'contain' }}
-            alt={nextVersionInfo.label}
-          />
-        </Tooltip>
-      ) : (
-        <StyledMaskVersion sx={{ backgroundColor: nextVersionInfo.bgColor }}>
-          <img
-            src={nextVersionInfo.image}
-            style={{ width: 12, objectFit: 'contain', marginTop: 1 }}
-            alt={nextVersionInfo.label}
-          />
-          {nextVersionInfo?.label}可用
-        </StyledMaskVersion>
-      )}
-    </StyledMaskContent>
-  );
+  return null;
 };
 
 export default VersionMask;

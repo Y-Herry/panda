@@ -6,11 +6,9 @@ import { CheckCircle } from '@mui/icons-material';
 import { Box, Button, MenuItem, Select, Stack, TextField } from '@mui/material';
 import { FormItem } from '@/components/Form';
 import { Modal, message } from '@ctzhian/ui';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useAppSelector } from '@/store';
-import { PROFESSION_VERSION_PERMISSION } from '@/constant/version';
-import { VersionCanUse } from '@/components/VersionMask';
 import { ConstsUserKBPermission, V1KBUserInviteReq } from '@/request/types';
 import { ConstsLicenseEdition } from '@/request/pro/types';
 
@@ -119,10 +117,6 @@ const MemberAdd = ({
         setLoading(false);
       });
   });
-
-  const isPro = useMemo(() => {
-    return PROFESSION_VERSION_PERMISSION.includes(license.edition!);
-  }, [license.edition]);
 
   return (
     <>
@@ -283,22 +277,14 @@ const MemberAdd = ({
 
                     <MenuItem
                       value={ConstsUserKBPermission.UserKBPermissionDocManage}
-                      disabled={!isPro}
                     >
-                      文档管理{' '}
-                      <VersionCanUse
-                        permission={PROFESSION_VERSION_PERMISSION}
-                      />
+                      文档管理
                     </MenuItem>
 
                     <MenuItem
                       value={ConstsUserKBPermission.UserKBPermissionDataOperate}
-                      disabled={!isPro}
                     >
-                      数据运营{' '}
-                      <VersionCanUse
-                        permission={PROFESSION_VERSION_PERMISSION}
-                      />
+                      数据运营
                     </MenuItem>
                   </Select>
                 )}

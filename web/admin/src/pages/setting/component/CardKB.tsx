@@ -35,15 +35,12 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import AddRole from './AddRole';
 import { Form, FormItem, SettingCardItem } from './Common';
-import {
-  PROFESSION_VERSION_PERMISSION,
-  BUSINESS_VERSION_PERMISSION,
-} from '@/constant/version';
+import { BUSINESS_VERSION_PERMISSION } from '@/constant/version';
 
 type ApiTokenPermission =
   GithubComChaitinPandaWikiProApiTokenV1CreateAPITokenReq['permission'];
@@ -58,7 +55,7 @@ function maskString(str: string) {
 
 const ApiToken = () => {
   const [addOpen, setAddOpen] = useState(false);
-  const { license, kb_id, user, kbDetail } = useAppSelector(
+  const { kb_id, user, kbDetail } = useAppSelector(
     state => state.config,
   );
   const [apiTokenList, setApiTokenList] = useState<
@@ -75,10 +72,6 @@ const ApiToken = () => {
       perm: ConstsUserKBPermission.UserKBPermissionFullControl,
     },
   });
-  const isBusiness = useMemo(() => {
-    return BUSINESS_VERSION_PERMISSION.includes(license.edition!);
-  }, [license]);
-
   const onDeleteApiToken = (id: string, name: string) => {
     Modal.confirm({
       title: '删除 API Token',
@@ -137,9 +130,9 @@ const ApiToken = () => {
   };
 
   useEffect(() => {
-    if (!kb_id || !isBusiness) return;
+    if (!kb_id) return;
     getApiTokenList();
-  }, [kb_id, isBusiness]);
+  }, [kb_id]);
 
   useEffect(() => {
     if (!addOpen) reset();
@@ -227,7 +220,7 @@ const ApiToken = () => {
                 size='small'
                 sx={{ width: 120 }}
                 value={it.permission}
-                disabled={!isBusiness || user.role !== 'admin'}
+                disabled={user.role !== 'admin'}
                 onChange={e =>
                   onUpdateApiToken(it.id!, e.target.value as ApiTokenPermission)
                 }
@@ -254,7 +247,7 @@ const ApiToken = () => {
                   kbDetail?.perm !==
                   ConstsUserKBPermission.UserKBPermissionFullControl
                     ? '权限不足'
-                    : '商业版可用'
+                    : ''
                 }
                 placement='top'
                 arrow
@@ -265,7 +258,6 @@ const ApiToken = () => {
                     fontSize: 14,
                     ml: 1,
                     visibility:
-                      !isBusiness ||
                       kbDetail?.perm !==
                         ConstsUserKBPermission.UserKBPermissionFullControl
                         ? 'visible'
@@ -280,13 +272,11 @@ const ApiToken = () => {
                 sx={{
                   fontSize: 16,
                   cursor:
-                    !isBusiness ||
                     kbDetail?.perm !==
                       ConstsUserKBPermission.UserKBPermissionFullControl
                       ? 'not-allowed'
                       : 'pointer',
                   color:
-                    !isBusiness ||
                     kbDetail?.perm !==
                       ConstsUserKBPermission.UserKBPermissionFullControl
                       ? 'text.disabled'
@@ -294,7 +284,6 @@ const ApiToken = () => {
                 }}
                 onClick={() => {
                   if (
-                    !isBusiness ||
                     kbDetail?.perm !==
                       ConstsUserKBPermission.UserKBPermissionFullControl
                   )
@@ -385,7 +374,7 @@ const ApiToken = () => {
 };
 
 const CardKB = () => {
-  const { kb_id, license } = useAppSelector(state => state.config);
+  const { kb_id } = useAppSelector(state => state.config);
   const dispatch = useDispatch();
 
   const [addOpen, setAddOpen] = useState(false);
@@ -398,10 +387,6 @@ const CardKB = () => {
       setAdminList(res || []);
     });
   };
-
-  const isPro = useMemo(() => {
-    return PROFESSION_VERSION_PERMISSION.includes(license.edition!);
-  }, [license.edition]);
 
   useEffect(() => {
     if (!kb_id) return;
@@ -507,7 +492,7 @@ const CardKB = () => {
                   size='small'
                   sx={{ width: 180 }}
                   value={it.perms}
-                  disabled={!isPro || it.role === 'admin'}
+                  disabled={it.role === 'admin'}
                   onChange={e =>
                     onUpdateUserPermission(
                       it.id!,
@@ -536,7 +521,7 @@ const CardKB = () => {
                   title={
                     it.role === 'admin'
                       ? '超级管理员不可被修改权限'
-                      : '专业版可用'
+                      : ''
                   }
                   placement='top'
                   arrow
@@ -547,7 +532,7 @@ const CardKB = () => {
                       fontSize: 14,
                       ml: 1,
                       visibility:
-                        !isPro || it.role === 'admin' ? 'visible' : 'hidden',
+                        it.role === 'admin' ? 'visible' : 'hidden',
                     }}
                   />
                 </Tooltip>
